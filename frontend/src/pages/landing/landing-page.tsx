@@ -1,116 +1,55 @@
+import { BookOpen, Bookmark, Brain } from "lucide-react";
 import Footer from "../../components/navigations/footer";
 import LandingNavbar from "../../components/navigations/landingNavbar";
+
+const steps = [
+  { number: "01", label: "LOOKUP", title: "Discover new words", text: "Find clear definitions, pronunciation, and examples while you read.", icon: BookOpen },
+  { number: "02", label: "SAVE", title: "Build your pocket", text: "Keep useful words together in your personal vocabulary collection.", icon: Bookmark },
+  { number: "03", label: "REVIEW", title: "Remember over time", text: "Return to saved words regularly and strengthen your vocabulary through recall.", icon: Brain },
+];
 
 export default function LandingPage() {
   return (
     <div className="w-full">
       <LandingNavbar />
-
-      <div className="w-full py-5">
-        <div className="max-w-[1200px] mx-auto text-center">
-          <div className="">
-            <h1>Capture words as you read.</h1>
-            <h1>Remember them forever.</h1>
+      <main>
+        <section className="overflow-hidden bg-gradient-to-b from-emerald-50/80 to-[var(--bg)] py-16 sm:py-24">
+          <div className="page-container mx-auto max-w-4xl text-center">
+            <p className="mb-5 text-sm font-semibold uppercase tracking-[0.16em] text-[var(--primaryColor)]">A calmer way to grow your vocabulary</p>
+            <h1>Capture words as you read.<br /><span className="text-[var(--primaryColor)]">Remember them forever.</span></h1>
+            <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">Look up unfamiliar words, save the ones that matter, and build a personal vocabulary you can return to every day.</p>
+            <a href="/auth/register" className="mt-8 inline-flex min-h-12 items-center justify-center rounded-xl bg-[var(--primaryColor)] px-7 font-semibold text-white transition hover:bg-[var(--primary-hover)]">Mulai belajar</a>
           </div>
-          <div>
-            <p>
-              A minimalist dictionary combined with an intelligent Pocket-style
-              spaced repetition deck. Save unfamiliar words with a single click
-              and master them through science-backed recall.
-            </p>
+        </section>
+
+        <section id="about" className="page-container py-14 sm:py-20">
+          <p className="mb-3 text-center text-sm font-semibold uppercase tracking-[0.14em] text-[var(--primaryColor)]">About Vocadixi</p>
+          <div className="grid gap-6 md:grid-cols-2 md:items-center">
+            <h2 className="max-w-lg text-3xl font-bold sm:text-4xl">Everything you need to expand your lexicon.</h2>
+            <p className="text-base leading-7 text-slate-600">A personal dictionary for words you discover in books, articles, and everyday life. Save their meanings and revisit them when you are ready to practice.</p>
           </div>
-          <button className="w-28 shrink-0 rounded-2xl bg-blue-600 py-2 text-white">
-            Masuk
-          </button>
-        </div>
-      </div>
+        </section>
 
-      <div className="w-full">
-        <div className="page-container py-5 ">
-          <h2 className="text-center m-3">About</h2>
-          <div className="flex flex-2 gap-3">
-            <div className="flex-1">
-              <h3 className="font-bold text-3xl">
-                Everything you need to expand your lexicon.
-              </h3>
-            </div>
-
-            <div className="flex-1">
-              <p>
-                Standard dictionaries tell you what a word means. DixyPocket
-                installs it directly into your active daily speaking and writing
-                memory.
-              </p>
-            </div>
+        <section id="features" className="page-container pb-16 sm:pb-24">
+          <div className="mx-auto mb-10 max-w-2xl space-y-3 text-center">
+            <h2>From first lookup to lasting recall</h2>
+            <p className="text-slate-600">A simple routine helps turn new words into words you know.</p>
           </div>
-        </div>
-      </div>
-
-      <div className="w-full">
-        <div className="page-container">
-          <div className="text-center max-w-2xl mx-auto">
-            <h2>How Vocadixi turns reading into permanent mastery</h2>
-            <p>
-              No cumbersome flashcard creation. No tedious manual entry. Just
-              seamless flow while you enjoy your favorite books and articles.
-            </p>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            {steps.map(({ number, label, title, text, icon: Icon }) => (
+              <article key={number} className="rounded-2xl border border-[var(--border)] bg-white p-6 shadow-[var(--shadow)]">
+                <div className="flex items-center justify-between">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--secondaryColor)] text-sm font-semibold text-[var(--primaryColor)]">{number}</span>
+                  <Icon className="h-5 w-5 text-[var(--primaryColor)]" strokeWidth={1.8} />
+                  <span className="text-xs font-semibold tracking-widest text-slate-400">{label}</span>
+                </div>
+                <h3 className="mt-6">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
+              </article>
+            ))}
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div className="border p-4">
-              <div className="flex justify-between items-center">
-                <span className="w-10 h-10 bg-slate-100 rounded-2xl flex justify-center items-center">
-                  1
-                </span>
-                <span>LOOKUP</span>
-              </div>
-
-              <div>
-                <span className="font-bold">Discover & Look Up</span>
-                <p>
-                  Double tap any word or trigger the global shortcut ⌘D to
-                  inspect definitions, nuances, and IPA phonetics instantly.
-                </p>
-              </div>
-            </div>
-
-            <div className="border p-4">
-              <div className="flex justify-between items-center">
-                <span className="w-10 h-10 bg-slate-100 rounded-2xl flex justify-center items-center">
-                  1
-                </span>
-                <span>LOOKUP</span>
-              </div>
-
-              <div>
-                <span className="font-bold">Discover & Look Up</span>
-                <p>
-                  Double tap any word or trigger the global shortcut ⌘D to
-                  inspect definitions, nuances, and IPA phonetics instantly.
-                </p>
-              </div>
-            </div>
-
-            <div className="border p-4">
-              <div className="flex justify-between items-center">
-                <span className="w-10 h-10 bg-slate-100 rounded-2xl flex justify-center items-center">
-                  1
-                </span>
-                <span>LOOKUP</span>
-              </div>
-
-              <div>
-                <span className="font-bold">Discover & Look Up</span>
-                <p>
-                  Double tap any word or trigger the global shortcut ⌘D to
-                  inspect definitions, nuances, and IPA phonetics instantly.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
+        </section>
+      </main>
       <Footer />
     </div>
   );

@@ -3,10 +3,13 @@ import { createBrowserRouter } from "react-router";
 import LandingPage from "../pages/landing/landing-page";
 
 import AuthLayout from "../components/layouts/AuthLayout";
-import register from "../pages/auth/register";
-import login from "../pages/auth/login";
-import home from "../pages/Home/home";
 import HomeLayout from "../components/layouts/HomeLayout";
+import Register from "../pages/auth/register";
+import Login from "../pages/auth/login";
+import Home from "../pages/Home/home";
+import Dictionary from "../pages/Home/dictionary";
+import Saved from "../pages/Home/saved";
+import Profile from "../pages/Home/profile/profile";
 
 export const router = createBrowserRouter([
   {
@@ -19,11 +22,11 @@ export const router = createBrowserRouter([
     children: [
       {
         path: "login",
-        Component: login,
+        Component: Login,
       },
       {
         path: "register",
-        Component: register,
+        Component: Register,
       },
     ],
   },
@@ -33,7 +36,19 @@ export const router = createBrowserRouter([
     children: [
       {
         path: "home",
-        Component: home,
+        Component: Home,
+      },
+      {
+        path: "dictionary",
+        Component: Dictionary,
+      },
+      {
+        path: "saved",
+        Component: Saved,
+      },
+      {
+        path: "profile",
+        Component: Profile,
       },
     ],
   },

@@ -1,11 +1,9 @@
 type User = {
     id:string,
-    username: string,
-    email:string,
+    name: string,
     password:string,
-    npwp: string,
-    address: string,
 }
+
 
 const api = import.meta.env.VITE_DATABASE_URL;
 
@@ -20,23 +18,32 @@ export const userRegister = async(user: User) => {
     });
 }
 
-export const userLogin = async({email, password}: {email: string, password: string}) => {
+export const userLogin = async({name, password}: {name: string, password: string}) => {
     return await fetch(`${api}/users/login`, {
         method: 'POST',
+        credentials: 'include',
         headers: {
             'Content-Type':'application/json',
             'Accept' : 'application/json'
         },
-        body: JSON.stringify({email, password}),
+        body: JSON.stringify({name, password}),
     })
 }
 
 export const userLogout = async() => {
     return await fetch(`${api}/users/logout`, {
         method: 'POST',
-        headers: {
-            'Content-Type':'application/json',
-            'Accept' : 'application/json'
-        },
-    })
+        credentials: 'include',
+        headers: { 'Accept': 'application/json' },
+    });
 }
+
+export const getUsers = async() => {
+    return await fetch(`${api}/users`, {
+        credentials: 'include',
+    });
+}
+
+export const getSession = async() => fetch(`${api}/users/session`, {
+    credentials: 'include',
+});

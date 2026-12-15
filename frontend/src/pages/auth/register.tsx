@@ -1,72 +1,74 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { userRegister } from "../../lib/api/UserApi";
+import { alertError, alertSuccess } from "../../lib/alert";
 
-export default function register() {
-  const [username, setUsername] = useState("");
-  const [email, setEmail] = useState("");
+export default function Register() {
+  const [id, setId] = useState("");
+  const [name, setName] = useState("");
   const [password, setPassword] = useState("");
-  const [npwp, setNpwp] = useState("");
-  const [address, setAddress] = useState("");
   const navigate = useNavigate();
 
-  async function handleSubmit(e) {
+  async function handleSubmit(e: { preventDefault: () => void }) {
     e.preventDefault();
 
     const response = await userRegister({
-      username: username,
-      email: email,
+      id: id,
+      name: name,
       password: password,
-      npwp: npwp,
-      address: address,
     });
 
     const responseBody = await response.json();
-    console.log(responseBody);
-    navigate("/login");
+
+    if (response.status === 200) {
+      console.log(responseBody);
+      await alertSuccess("Register successful! Please login to continue.");
+
+      navigate("/login");
+    } else {
+      await alertError("Register failed: " + responseBody.error);
+    }
   }
 
   return (
-    <div className="flex flex-col max-w-sm mx-auto justify-center">
-      <div className="shadow-md bg-white rounded-2xl mb-3 flex flex-col justify-center p-4">
-        <div className="text-center ">
-          <h3>Vocadixi</h3>
-          <h2 className="font-bold">Craete Your Account</h2>
-          <p className="text-md">
+    <div className="mx-auto flex w-full max-w-[440px] flex-col justify-center">
+      <div className="mb-4 flex flex-col justify-center rounded-3xl border border-[var(--border)] bg-white p-6 shadow-[var(--shadow)] sm:p-9">
+        <div className="mb-7 text-center">
+          <p className="mb-2 text-sm font-bold tracking-wide text-[var(--primaryColor)]">VOCADIXI</p>
+          <h2 className="mb-2">Create your account</h2>
+          <p className="text-sm text-slate-500">
             Start building your personal pocket dictionary.
           </p>
         </div>
-        <form>
-          <div className="flex flex-col mt-4">
-            <label htmlFor="username">Username</label>
+        <form onSubmit={handleSubmit}>
+          <input
+            className="border rounded-md px-3 py-2 "
+            type="id"
+            hidden
+            name="id"
+            value={id}
+            id="id"
+            onChange={() => setId(id + 1)}
+          />
+          <div className="mt-5 flex flex-col gap-2">
+            <label className="text-sm font-semibold text-slate-700" htmlFor="username">Name</label>
             <input
-              className="border rounded-md px-3 py-2"
-              type="username"
-              name="username"
-              value={username}
-              id="username"
+              className="h-12 rounded-xl border border-[var(--border)] px-4 outline-none transition focus:border-[var(--primaryColor)] focus:ring-4 focus:ring-emerald-50"
+              type="name"
+              name="name"
+              value={name}
+              id="name"
               placeholder="john.due"
-              onChange={(e) => setUsername(e.target.value)}
+              onChange={(e) => setName(e.target.value)}
             />
           </div>
-          <div className="flex flex-col mt-4">
-            <label htmlFor="email">Email</label>
-            <input
-              className="border rounded-md px-3 py-2"
-              type="email"
-              name="email"
-              value={email}
-              id="email"
-              placeholder="you@gmail.com"
-              onChange={(e) => setEmail(e.target.value)}
-            />
-          </div>
-          <div className="flex flex-col mt-4">
+
+          <div className="mt-5 flex flex-col gap-2">
             <div className="flex justify-between">
-              <label htmlFor="password">Password</label>
+              <label className="text-sm font-semibold text-slate-700" htmlFor="password">Password</label>
             </div>
             <input
-              className="border rounded-md px-3 py-2"
+              className="h-12 rounded-xl border border-[var(--border)] px-4 outline-none transition focus:border-[var(--primaryColor)] focus:ring-4 focus:ring-emerald-50"
               type="password"
               name="password"
               value={password}
@@ -76,43 +78,17 @@ export default function register() {
             />
           </div>
 
-          <div className="flex flex-col mt-4">
-            <label htmlFor="email">Npwp</label>
-            <input
-              className="border rounded-md px-3 py-2"
-              type="text"
-              name="npwp"
-              id="npwp"
-              value={npwp}
-              placeholder="input your npwp"
-              onChange={(e) => setNpwp(e.target.value)}
-            />
-          </div>
-
-          <div className="flex flex-col mt-4">
-            <label htmlFor="email">Address</label>
-            <input
-              className="border rounded-md px-3 py-2"
-              type="text"
-              name="address"
-              value={address}
-              id="addresss"
-              placeholder="input your address"
-              onChange={(e) => setAddress(e.target.value)}
-            />
-          </div>
-
           <button
-            onClick={handleSubmit}
-            className="w-full mt-3 bg-blue-600 text-white px-1 py-2 rounded-2xl "
+            type="submit"
+            className="mt-6 h-12 w-full cursor-pointer rounded-xl bg-[var(--primaryColor)] px-4 font-semibold text-white transition hover:bg-[var(--primary-hover)]"
           >
-            Sign In
+            Sign Up
           </button>
 
           <div>
-            <p>
+            <p className="mt-5 text-center text-sm text-slate-500">
               Sudah punya akun ?{" "}
-              <a href="login" className="font-bold text-blue-400">
+              <a href="login" className="font-bold text-[var(--primaryColor)]">
                 Login
               </a>
             </p>
@@ -121,7 +97,7 @@ export default function register() {
       </div>
       <p className="text-center text-sm">
         By continuing, you agree to DixyPocket's{" "}
-        <a href="#" className="text-blue-300">
+        <a href="#" className="text-[var(--primaryColor)]">
           Terms of Service & Privacy Policy.
         </a>
       </p>

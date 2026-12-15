@@ -3,17 +3,16 @@ import { Link } from "react-router";
 export default function Footer() {
   return (
     <footer className="border-t border-slate-200 bg-slate-50 text-slate-600">
-      <div className="mx-auto max-w-300 px-4 py-12 sm:px-6">
+      <div className="page-container py-10 sm:py-12">
         {/* Bagian Atas: Grid Kolom */}
         <div className="grid grid-cols-1 gap-8 md:grid-cols-4 lg:grid-cols-5">
           {/* Kolom Brand (ambil 2 kolom di layar besar) */}
           <div className="lg:col-span-2">
             <Link to="/" className="text-xl font-bold text-slate-900">
-              NamaBrand
+              Vocadixi
             </Link>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-500">
-              Deskripsi singkat aplikasi atau layanan kamu dalam satu hingga dua
-              kalimat yang jelas.
+              Simpan kata baru yang kamu temukan dan bangun kebiasaan belajar kosakata setiap hari.
             </p>
           </div>
 
@@ -77,7 +76,7 @@ export default function Footer() {
         {/* Bagian Bawah: Copyright & Sosmed */}
         <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-slate-200 pt-6 text-sm text-slate-500 sm:flex-row">
           <p>
-            &copy; {new Date().getFullYear()} NamaBrand. Hak cipta dilindungi.
+            &copy; {new Date().getFullYear()} Vocadixi. Hak cipta dilindungi.
           </p>
           <div className="flex items-center gap-5">
             <a href="#" className="hover:text-slate-900">

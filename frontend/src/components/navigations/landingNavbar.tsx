@@ -1,34 +1,16 @@
+import { Link } from "react-router";
+
 export default function LandingNavbar() {
   return (
-    <>
-      <nav className="w-full bg-slate-100">
-        <div className="max-w-[1200px] mx-auto flex h-14 justify-between items-center">
-          <div className="flex items-center">
-            <h3>Vocadixi</h3>
-          </div>
-          <div className="flex gap-2">
-            <ul className="flex gap-2  justify-center items-center">
-              <li>
-                <a href="">About</a>
-              </li>
-              <li>
-                <a href="">Features</a>
-              </li>
-              <li>
-                <a href="">Contact</a>
-              </li>
-            </ul>
-            <div className="">
-              <a
-                href="/auth/login"
-                className="w-28 shrink-0 rounded-lg bg-blue-600 py-2 text-white"
-              >
-                Masuk
-              </a>
-            </div>
-          </div>
+    <nav className="border-b border-[var(--border)] bg-white/90">
+      <div className="page-container flex h-[68px] items-center justify-between">
+        <Link to="/" className="text-xl font-bold tracking-tight text-[var(--text-h)]">Vocadixi<span className="text-[var(--primaryColor)]">.</span></Link>
+        <div className="flex items-center gap-3 sm:gap-7">
+          <a className="hidden text-sm font-medium text-slate-600 hover:text-[var(--text-h)] sm:inline" href="#about">About</a>
+          <a className="hidden text-sm font-medium text-slate-600 hover:text-[var(--text-h)] sm:inline" href="#features">Features</a>
+          <Link to="/auth/login" className="rounded-xl bg-[var(--primaryColor)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--primary-hover)] sm:px-5">Masuk</Link>
         </div>
-      </nav>
-    </>
+      </div>
+    </nav>
   );
 }
