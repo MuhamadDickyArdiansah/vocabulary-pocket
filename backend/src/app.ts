@@ -4,9 +4,13 @@ const app:Express = express();
 
 import cors from 'cors';
 
+const allowedOrigin = [
+  "http://localhost:5173",
+  "https://vocabulary-pocket-five.vercel.app",
+]
 
 app.use(cors({
-    origin: 'http://localhost:5173',
+    origin: allowedOrigin,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type'],
     credentials: true,

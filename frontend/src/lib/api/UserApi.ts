@@ -47,3 +47,5 @@ export const getUsers = async() => {
 export const getSession = async() => fetch(`${api}/users/session`, {
     credentials: 'include',
 });
+
+

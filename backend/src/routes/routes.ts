@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { UserController } from "../controller/user-controller.js";
 import { authenticateToken } from "../middleware/auth-middleware.js";
+import { PocketController } from "../controller/pocket-controller.js";
 
 export const router = Router();
 
@@ -18,3 +19,6 @@ router.post("/api/users/logout", UserController.logout);
 router.delete("/api/users/:id",UserController.delete);
 
 // saved api
+router.get("/api/pocket", authenticateToken, PocketController.list);
+router.post("/api/pocket", authenticateToken, PocketController.save);
+router.delete("/api/pocket/:id", authenticateToken, PocketController.remove);

@@ -15,7 +15,6 @@ export function authenticateToken(
 
   if (!token) {
     res.status(401).json({ error: "Session cookie is required" });
-    res.redirect("/login");
     return;
   }
 

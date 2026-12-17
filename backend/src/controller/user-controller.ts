@@ -63,12 +63,20 @@ export class UserController {
             throw new Error('JWT_SECRET is not configured');
         }
         // JWT `sub` is a string claim; PostgreSQL commonly returns integer IDs.
-        const token = jwt.sign({ sub: String(user.id), name: user.name }, secret, { expiresIn: '1d' });
+        const token = jwt.sign({ sub: String(user.id), name: user.name }, secret, { expiresIn: '15m' });
+
+        const decoded = jwt.decode(token);
+
+console.log("Generated Token:", {
+    issuedAt: typeof decoded === 'object' && decoded !== null ? decoded.iat : undefined,
+    expiresAt: typeof decoded === 'object' && decoded !== null ? decoded.exp : undefined,
+  currentTime: Math.floor(Date.now() / 1000),
+});
 
         res.cookie('session', token, {
             httpOnly: true,
             secure: process.env.NODE_ENV === 'production',
-            sameSite: 'lax',
+            sameSite:  process.env.NODE_ENV === "production" ? "none" : "lax",
             path: '/',
             maxAge: 24 * 60 * 60 * 1000,
         });
