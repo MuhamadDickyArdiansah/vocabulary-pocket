@@ -92,4 +92,18 @@ export class PocketController {
       res.status(500).json({ error: "Could not remove this word" });
     }
   }
+
+  static async count(req: AuthenticatedRequest, res: Response): Promise<void> {
+    try {
+      const result = await pool.query(
+        "SELECT COUNT(*) AS count FROM saved_words WHERE user_id = $1",
+        [req.userId],
+      );
+      const count = parseInt(result.rows[0].count, 10);
+      res.status(200).json({ data: count });
+    } catch (error) {
+      console.error("Failed to count pocket words:", error);
+      res.status(500).json({ error: "Could not count saved words" });
+    }
+  } 
 }

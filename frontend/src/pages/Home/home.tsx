@@ -2,9 +2,24 @@ import { Flame, Search, Wallet, Target, Bookmark } from "lucide-react";
 import { userLogout } from "../../lib/api/UserApi";
 import { useNavigate } from "react-router";
 import { confirmAction, logoutSuccess } from "../../lib/alert";
+import { useEffect, useState } from "react";
+import { getPocketWords, type PocketWord } from "../../lib/api/pocketApi";
 
 export default function Home() {
   const navigate = useNavigate();
+  const [words, setWords] = useState<PocketWord[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    getPocketWords().then((items) => {
+      if (active) setWords(items);
+    });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
   async function handleLogout() {
     const confirmed = await confirmAction("Are you sure you want to logout?");
     if (!confirmed) return;
@@ -69,7 +84,7 @@ export default function Home() {
               Words collected
             </p>
             <p className="mt-1 text-3xl font-bold leading-none text-[var(--text-h)]">
-              0
+              {words.length}
             </p>
           </div>
         </div>

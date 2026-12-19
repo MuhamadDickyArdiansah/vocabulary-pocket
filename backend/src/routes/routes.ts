@@ -22,3 +22,4 @@ router.delete("/api/users/:id",UserController.delete);
 router.get("/api/pocket", authenticateToken, PocketController.list);
 router.post("/api/pocket", authenticateToken, PocketController.save);
 router.delete("/api/pocket/:id", authenticateToken, PocketController.remove);
+router.get("/api/pocket/count", authenticateToken, PocketController.count);

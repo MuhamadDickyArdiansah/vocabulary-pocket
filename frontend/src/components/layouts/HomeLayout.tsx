@@ -10,18 +10,22 @@ export default function HomeLayout() {
 
   useEffect(() => {
     let active = true;
-    void getSession().then(async (response) => {
-      if (!active) return;
-      if (response.ok) {
-        setIsAuthenticated(true);
-        return;
-      }
-      await sessionExpired();
-      if (active) void navigate("/auth/login", { replace: true });
-    }).catch(() => {
-      if (active) void navigate("/auth/login", { replace: true });
-    });
-    return () => { active = false; };
+    void getSession()
+      .then(async (response) => {
+        if (!active) return;
+        if (response.ok) {
+          setIsAuthenticated(true);
+          return;
+        }
+        await sessionExpired();
+        if (active) void navigate("/auth/login", { replace: true });
+      })
+      .catch(() => {
+        if (active) void navigate("/auth/login", { replace: true });
+      });
+    return () => {
+      active = false;
+    };
   }, [navigate]);
 
   if (!isAuthenticated) return null;

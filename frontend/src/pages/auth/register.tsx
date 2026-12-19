@@ -1,32 +1,34 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router";
 import { userRegister } from "../../lib/api/UserApi";
 import { alertError, alertSuccess } from "../../lib/alert";
 
 export default function Register() {
-  const [id, setId] = useState("");
   const [name, setName] = useState("");
   const [password, setPassword] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const navigate = useNavigate();
 
-  async function handleSubmit(e: { preventDefault: () => void }) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (isSubmitting) return;
+    setIsSubmitting(true);
 
-    const response = await userRegister({
-      id: id,
-      name: name,
-      password: password,
-    });
+    try {
+      const response = await userRegister({ name: name.trim(), password });
+      const responseBody = await response.json().catch(() => ({})) as { error?: string };
 
-    const responseBody = await response.json();
-
-    if (response.status === 200) {
-      console.log(responseBody);
-      await alertSuccess("Register successful! Please login to continue.");
-
-      navigate("/login");
-    } else {
-      await alertError("Register failed: " + responseBody.error);
+      // The API returns 201 Created when a new account is successfully stored.
+      if (response.ok) {
+        await alertSuccess("Register successful! Please login to continue.");
+        void navigate("/auth/login", { replace: true });
+      } else {
+        await alertError("Register failed: " + (responseBody.error ?? `Request failed (${response.status})`));
+      }
+    } catch {
+      await alertError("Could not connect to the server. Please try again.");
+    } finally {
+      setIsSubmitting(false);
     }
   }
 
@@ -34,30 +36,30 @@ export default function Register() {
     <div className="mx-auto flex w-full max-w-[440px] flex-col justify-center">
       <div className="mb-4 flex flex-col justify-center rounded-3xl border border-[var(--border)] bg-white p-6 shadow-[var(--shadow)] sm:p-9">
         <div className="mb-7 text-center">
-          <p className="mb-2 text-sm font-bold tracking-wide text-[var(--primaryColor)]">VOCADIXI</p>
+          <p className="mb-2 text-sm font-bold tracking-wide text-[var(--primaryColor)]">
+            VOCADIXI
+          </p>
           <h2 className="mb-2">Create your account</h2>
           <p className="text-sm text-slate-500">
             Start building your personal pocket dictionary.
           </p>
         </div>
         <form onSubmit={handleSubmit}>
-          <input
-            className="border rounded-md px-3 py-2 "
-            type="id"
-            hidden
-            name="id"
-            value={id}
-            id="id"
-            onChange={() => setId(id + 1)}
-          />
           <div className="mt-5 flex flex-col gap-2">
-            <label className="text-sm font-semibold text-slate-700" htmlFor="username">Name</label>
+            <label
+              className="text-sm font-semibold text-slate-700"
+              htmlFor="name"
+            >
+              Name
+            </label>
             <input
               className="h-12 rounded-xl border border-[var(--border)] px-4 outline-none transition focus:border-[var(--primaryColor)] focus:ring-4 focus:ring-emerald-50"
-              type="name"
+              type="text"
               name="name"
               value={name}
               id="name"
+              autoComplete="username"
+              required
               placeholder="john.due"
               onChange={(e) => setName(e.target.value)}
             />
@@ -65,7 +67,12 @@ export default function Register() {
 
           <div className="mt-5 flex flex-col gap-2">
             <div className="flex justify-between">
-              <label className="text-sm font-semibold text-slate-700" htmlFor="password">Password</label>
+              <label
+                className="text-sm font-semibold text-slate-700"
+                htmlFor="password"
+              >
+                Password
+              </label>
             </div>
             <input
               className="h-12 rounded-xl border border-[var(--border)] px-4 outline-none transition focus:border-[var(--primaryColor)] focus:ring-4 focus:ring-emerald-50"
@@ -73,6 +80,8 @@ export default function Register() {
               name="password"
               value={password}
               id="password"
+              autoComplete="new-password"
+              required
               placeholder="input your password"
               onChange={(e) => setPassword(e.target.value)}
             />
@@ -80,9 +89,10 @@ export default function Register() {
 
           <button
             type="submit"
-            className="mt-6 h-12 w-full cursor-pointer rounded-xl bg-[var(--primaryColor)] px-4 font-semibold text-white transition hover:bg-[var(--primary-hover)]"
+            disabled={isSubmitting}
+            className="mt-6 h-12 w-full cursor-pointer rounded-xl bg-[var(--primaryColor)] px-4 font-semibold text-white transition hover:bg-[var(--primary-hover)] disabled:cursor-wait disabled:opacity-60"
           >
-            Sign Up
+            {isSubmitting ? "Creating account..." : "Sign Up"}
           </button>
 
           <div>
